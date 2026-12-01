@@ -24,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -258,17 +259,29 @@ private fun ConcessionariaApp(
                                     popUpTo("dashboard") { inclusive = false }
                                     launchSingleTop = true
                                 }
-                            }) { Text("Início") }
+                            }, colors = ButtonDefaults.textButtonColors(
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            )) { Text("Início") }
                         }
                     },
                     actions = {
                         if (route != "settings") {
-                            TextButton(onClick = { navController.navigate("settings") }) {
+                            TextButton(
+                                onClick = { navController.navigate("settings") },
+                                colors = ButtonDefaults.textButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.onPrimary
+                                )
+                            ) {
                                 Text("Ajustes")
                             }
                         }
                         if (state.isAuthenticated) {
-                            TextButton(onClick = { viewModel.logout() }) { Text("Sair") }
+                            TextButton(
+                                onClick = { viewModel.logout() },
+                                colors = ButtonDefaults.textButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.onPrimary
+                                )
+                            ) { Text("Sair") }
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
@@ -1153,12 +1166,16 @@ private fun SaleEditor(
                     }.getOrNull()
                     Text("Data da venda: ${formattedDate ?: saleDate}")
                 }
-                OutlinedTextField(
+                ChoiceField(
+                    label = "Forma de pagamento",
                     value = paymentMethod,
-                    onValueChange = { paymentMethod = it },
-                    label = { Text("Forma de pagamento") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
+                    choices = listOf(
+                        Choice("dinheiro", "Dinheiro"),
+                        Choice("pix", "Pix"),
+                        Choice("debito", "Débito"),
+                        Choice("credito", "Crédito")
+                    ),
+                    onSelect = { paymentMethod = it }
                 )
                 Text(
                     "Total: ${total.asCurrency()}",

@@ -1,9 +1,17 @@
 plugins {
+<<<<<<< HEAD
+=======
+    // Plugins Android e Compose aplicados ao módulo da aplicação.
+>>>>>>> 2b50568 (anotações)
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
 
 android {
+<<<<<<< HEAD
+=======
+    // Configurações globais do aplicativo, SDK, pacote e recurso BuildConfig.
+>>>>>>> 2b50568 (anotações)
     namespace = "com.example.concessionaria"
     compileSdk {
         version = release(36) {
@@ -43,6 +51,10 @@ android {
 }
 
 dependencies {
+<<<<<<< HEAD
+=======
+    // Bibliotecas Android, Compose, rede, persistência e testes.
+>>>>>>> 2b50568 (anotações)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

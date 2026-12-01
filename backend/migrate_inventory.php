@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+<<<<<<< HEAD
+=======
+// Migração idempotente: verifica antes de alterar o banco de dados.
+>>>>>>> 2b50568 (anotações)
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

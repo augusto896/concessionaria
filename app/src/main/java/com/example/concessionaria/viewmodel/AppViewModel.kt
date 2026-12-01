@@ -31,6 +31,10 @@ class AppViewModel(
     private val repository: ConcessionariaRepository,
     private val preferences: UserPreferences
 ) : ViewModel() {
+<<<<<<< HEAD
+=======
+    // Mantém o estado da interface e inicia operações assíncronas no scope do ViewModel.
+>>>>>>> 2b50568 (anotações)
     private val mutableState = MutableStateFlow(AppUiState())
     val state: StateFlow<AppUiState> = mutableState.asStateFlow()
 

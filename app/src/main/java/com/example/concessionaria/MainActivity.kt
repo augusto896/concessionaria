@@ -92,7 +92,13 @@ import java.util.Locale
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+<<<<<<< HEAD
         enableEdgeToEdge()
+=======
+        // Permite que o conteúdo Compose ocupe toda a área disponível da tela.
+        enableEdgeToEdge()
+        // Cria as dependências compartilhadas pela interface e pelo ViewModel.
+>>>>>>> 2b50568 (anotações)
         val preferences = UserPreferences(applicationContext)
         val repository = ConcessionariaRepository.create(preferences)
         setContent {
@@ -108,6 +114,10 @@ class MainActivity : ComponentActivity() {
 }
 
 private data class ResourceSpec(
+<<<<<<< HEAD
+=======
+    // Descreve o título e os campos exibidos em cada módulo de cadastro.
+>>>>>>> 2b50568 (anotações)
     val title: String,
     val fields: List<FormField>,
     val createOnly: Boolean = false
@@ -186,6 +196,10 @@ private fun ConcessionariaApp(
     preferences: UserPreferences,
     settings: AppSettings
 ) {
+<<<<<<< HEAD
+=======
+    // Observa o estado compartilhado e controla a navegação conforme a sessão.
+>>>>>>> 2b50568 (anotações)
     val state by viewModel.state.collectAsState()
     val navController = rememberNavController()
     val navEntry by navController.currentBackStackEntryAsState()
@@ -194,6 +208,10 @@ private fun ConcessionariaApp(
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(state.message) {
+<<<<<<< HEAD
+=======
+        // Mensagens do ViewModel são exibidas como snackbar e depois limpas.
+>>>>>>> 2b50568 (anotações)
         state.message?.let {
             snackbar.showSnackbar(it)
             viewModel.clearMessage()
@@ -395,6 +413,10 @@ private fun LoadingScreen() {
 
 @Composable
 private fun LoginScreen(loading: Boolean, onLogin: (String, String) -> Unit) {
+<<<<<<< HEAD
+=======
+    // Os estados locais armazenam os campos enquanto o usuário ainda não enviou o login.
+>>>>>>> 2b50568 (anotações)
     var identity by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
@@ -479,6 +501,10 @@ private fun DashboardScreen(
     settings: AppSettings,
     onRefresh: () -> Unit
 ) {
+<<<<<<< HEAD
+=======
+    // Atualiza os indicadores assim que o painel entra em composição.
+>>>>>>> 2b50568 (anotações)
     LaunchedEffect(Unit) { onRefresh() }
     val dashboard = state.dashboard
     val greeting = settings.displayName.ifBlank { state.user?.nome.orEmpty() }
@@ -570,6 +596,10 @@ private fun ModuleScreen(
     onSave: (Long?, Record) -> Unit,
     onDelete: (Long) -> Unit
 ) {
+<<<<<<< HEAD
+=======
+    // Mantém temporariamente o registro sendo criado/editado ou excluído.
+>>>>>>> 2b50568 (anotações)
     val spec = resourceSpecs[resource]
     var editing by remember { mutableStateOf<Record?>(null) }
     var showForm by remember { mutableStateOf(false) }
@@ -797,6 +827,10 @@ private fun RecordEditor(
     onDismiss: () -> Unit,
     onSave: (Record) -> Unit
 ) {
+<<<<<<< HEAD
+=======
+    // Vendas usam um fluxo próprio, pois envolvem cliente, vários veículos e estoque.
+>>>>>>> 2b50568 (anotações)
     if (resource == "vendas") {
         SaleEditor(
             lookups = lookups,
@@ -976,6 +1010,10 @@ private fun SaleEditor(
     onDismiss: () -> Unit,
     onSave: (Record) -> Unit
 ) {
+<<<<<<< HEAD
+=======
+    // Filtra somente veículos com unidades disponíveis antes da montagem do formulário.
+>>>>>>> 2b50568 (anotações)
     val clients = lookups["clientes"].orEmpty()
     val availableVehicles = lookups["veiculos"].orEmpty()
         .filter {
@@ -1157,6 +1195,10 @@ private fun ChoiceField(
     choices: List<Choice>,
     onSelect: (String) -> Unit
 ) {
+<<<<<<< HEAD
+=======
+    // Campo reutilizável que apresenta uma seleção em menu suspenso.
+>>>>>>> 2b50568 (anotações)
     var expanded by remember { mutableStateOf(false) }
     val selectedLabel = choices.firstOrNull { it.value == value }?.label.orEmpty()
     Column {
@@ -1180,6 +1222,10 @@ private fun BrandField(
     choices: List<Choice>,
     onValueChange: (String, String?) -> Unit
 ) {
+<<<<<<< HEAD
+=======
+    // Permite escolher uma marca existente ou digitar uma nova marca para o veículo.
+>>>>>>> 2b50568 (anotações)
     var expanded by remember { mutableStateOf(false) }
     val matchingChoices = choices.filter {
         value.isBlank() || it.label.contains(value.trim(), ignoreCase = true)
@@ -1381,6 +1427,10 @@ private fun SettingsScreen(
     settings: AppSettings,
     onUpdate: (String?, Boolean?, Boolean?, String?) -> Unit
 ) {
+<<<<<<< HEAD
+=======
+    // Preferências da interface são atualizadas por callbacks persistidos no DataStore.
+>>>>>>> 2b50568 (anotações)
     var displayName by remember(settings.displayName) { mutableStateOf(settings.displayName) }
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp),

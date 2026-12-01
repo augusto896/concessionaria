@@ -17,7 +17,11 @@ import org.junit.Assert.*
 class ExampleInstrumentedTest {
     @Test
     fun useAppContext() {
+<<<<<<< HEAD
         // Context of the app under test.
+=======
+        // Confere se o identificador do pacote permanece correto no contexto Android.
+>>>>>>> 2b50568 (anotações)
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
         assertEquals("com.example.concessionaria", appContext.packageName)
     }

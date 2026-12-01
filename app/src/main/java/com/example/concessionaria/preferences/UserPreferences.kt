@@ -25,6 +25,10 @@ data class AppSettings(
 )
 
 class UserPreferences(context: Context) {
+<<<<<<< HEAD
+=======
+    // Persiste token, identidade e preferências locais por meio do DataStore.
+>>>>>>> 2b50568 (anotações)
     private val dataStore = context.settingsDataStore
 
     val settings: Flow<AppSettings> = dataStore.data

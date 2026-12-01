@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 
+<<<<<<< HEAD
+=======
+// Padroniza respostas HTTP em JSON e encerra a execução da rota atual.
+>>>>>>> 2b50568 (anotações)
 function respond(int $status, array $body): never
 {
     http_response_code($status);
@@ -32,6 +36,10 @@ function input(): array
 
 function database(): PDO
 {
+<<<<<<< HEAD
+=======
+    // Mantém uma única conexão PDO durante a requisição.
+>>>>>>> 2b50568 (anotações)
     static $pdo = null;
     if ($pdo instanceof PDO) {
         return $pdo;
@@ -102,6 +110,10 @@ function authorizationHeader(): string
 
 function authenticate(PDO $pdo): array
 {
+<<<<<<< HEAD
+=======
+    // Valida o token Bearer e recupera o usuário vinculado à sessão ativa.
+>>>>>>> 2b50568 (anotações)
     $header = authorizationHeader();
     if (!preg_match('/^Bearer\s+([a-f0-9]{64})$/i', $header, $match)) {
         fail(401, 'unauthorized', 'Faça login para continuar.');
@@ -134,6 +146,10 @@ function sendRow(array $row): array
 
 function resourceConfig(string $resource): array
 {
+<<<<<<< HEAD
+=======
+    // Declara quais recursos CRUD existem e quais campos podem ser manipulados.
+>>>>>>> 2b50568 (anotações)
     $resources = [
         'usuarios' => [
             'table' => 'usuarios',
@@ -172,6 +188,10 @@ function requirePositiveId(string $value): int
 }
 
 try {
+<<<<<<< HEAD
+=======
+    // Conecta ao banco e interpreta método, recurso e identificador da URL.
+>>>>>>> 2b50568 (anotações)
     $pdo = database();
     $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
     $path = preg_replace('#^.*?/api/v1/?#', '', $path);
@@ -212,6 +232,10 @@ try {
     }
 
     if (($parts[0] ?? '') === 'dashboard' && $method === 'GET') {
+<<<<<<< HEAD
+=======
+        // Consulta agregada dos indicadores exibidos no painel Android.
+>>>>>>> 2b50568 (anotações)
         authenticate($pdo);
         $counts = $pdo->query(
             "SELECT
@@ -227,6 +251,10 @@ try {
 
     $resource = $parts[0] ?? '';
     if ($resource === 'vendas') {
+<<<<<<< HEAD
+=======
+        // Vendas são processadas em transação para impedir estoque negativo.
+>>>>>>> 2b50568 (anotações)
         $user = authenticate($pdo);
         if ($method === 'GET' && count($parts) <= 2) {
             $sql = 'SELECT v.id, v.cliente_id, v.veiculo_id, v.quantidade, v.usuario_id, v.data_venda, v.valor_venda,
@@ -497,6 +525,10 @@ try {
 
     fail(405, 'method_not_allowed', 'Método não permitido para este recurso.');
 } catch (PDOException $exception) {
+<<<<<<< HEAD
+=======
+    // Reverte transações abertas e traduz erros comuns do banco em respostas REST.
+>>>>>>> 2b50568 (anotações)
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();
     }

@@ -6,7 +6,11 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+<<<<<<< HEAD
 // Set of Material typography styles to start with
+=======
+// Conjunto de estilos tipográficos usado pelo tema do Material 3.
+>>>>>>> 2b50568 (anotações)
 val Typography = Typography(
     headlineLarge = TextStyle(
         fontFamily = FontFamily.Default,

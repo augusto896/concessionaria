@@ -55,6 +55,10 @@ fun ConcessionariaTheme(
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
+<<<<<<< HEAD
+=======
+    // Android 12+ pode usar cores dinâmicas; versões anteriores usam as paletas locais.
+>>>>>>> 2b50568 (anotações)
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current

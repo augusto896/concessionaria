@@ -1,6 +1,10 @@
 package com.example.concessionaria.domain
 
 data class Record(
+<<<<<<< HEAD
+=======
+    // Modelo unificado usado pelos formulários e pelas respostas dos recursos da API.
+>>>>>>> 2b50568 (anotações)
     val id: Long? = null,
     val nome: String? = null,
     val usuario: String? = null,

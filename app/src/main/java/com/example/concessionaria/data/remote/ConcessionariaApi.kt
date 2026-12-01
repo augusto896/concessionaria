@@ -13,6 +13,10 @@ import retrofit2.http.Path
 data class ApiEnvelope<T>(val data: T)
 
 interface ConcessionariaApi {
+<<<<<<< HEAD
+=======
+    // Contrato Retrofit: cada função representa uma rota REST do backend.
+>>>>>>> 2b50568 (anotações)
     @POST("auth/login")
     suspend fun login(@Body credentials: Map<String, String>): ApiEnvelope<Session>
 

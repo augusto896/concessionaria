@@ -22,6 +22,10 @@ class ConcessionariaRepository(
     private val api: ConcessionariaApi,
     private val preferences: UserPreferences
 ) {
+<<<<<<< HEAD
+=======
+    // Centraliza as chamadas HTTP e converte erros técnicos em mensagens para a interface.
+>>>>>>> 2b50568 (anotações)
     suspend fun login(identity: String, password: String): Session =
         request { api.login(mapOf("usuario" to identity, "senha" to password)).data }
 

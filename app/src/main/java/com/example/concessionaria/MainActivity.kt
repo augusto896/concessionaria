@@ -93,13 +93,9 @@ import java.util.Locale
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-<<<<<<< HEAD
-        enableEdgeToEdge()
-=======
         // Permite que o conteúdo Compose ocupe toda a área disponível da tela.
         enableEdgeToEdge()
         // Cria as dependências compartilhadas pela interface e pelo ViewModel.
->>>>>>> 2b50568 (anotações)
         val preferences = UserPreferences(applicationContext)
         val repository = ConcessionariaRepository.create(preferences)
         setContent {
@@ -115,10 +111,7 @@ class MainActivity : ComponentActivity() {
 }
 
 private data class ResourceSpec(
-<<<<<<< HEAD
-=======
     // Descreve o título e os campos exibidos em cada módulo de cadastro.
->>>>>>> 2b50568 (anotações)
     val title: String,
     val fields: List<FormField>,
     val createOnly: Boolean = false
@@ -197,10 +190,7 @@ private fun ConcessionariaApp(
     preferences: UserPreferences,
     settings: AppSettings
 ) {
-<<<<<<< HEAD
-=======
     // Observa o estado compartilhado e controla a navegação conforme a sessão.
->>>>>>> 2b50568 (anotações)
     val state by viewModel.state.collectAsState()
     val navController = rememberNavController()
     val navEntry by navController.currentBackStackEntryAsState()
@@ -209,10 +199,7 @@ private fun ConcessionariaApp(
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(state.message) {
-<<<<<<< HEAD
-=======
         // Mensagens do ViewModel são exibidas como snackbar e depois limpas.
->>>>>>> 2b50568 (anotações)
         state.message?.let {
             snackbar.showSnackbar(it)
             viewModel.clearMessage()
@@ -252,28 +239,27 @@ private fun ConcessionariaApp(
                             Text(title, style = MaterialTheme.typography.titleLarge)
                         }
                     },
-                    navigationIcon = {
-                        if (route != "dashboard") {
-                            TextButton(onClick = {
+                    actions = {
+                        TextButton(
+                            onClick = {
                                 navController.navigate("dashboard") {
                                     popUpTo("dashboard") { inclusive = false }
                                     launchSingleTop = true
                                 }
-                            }, colors = ButtonDefaults.textButtonColors(
+                            },
+                            colors = ButtonDefaults.textButtonColors(
                                 contentColor = MaterialTheme.colorScheme.onPrimary
-                            )) { Text("Início") }
+                            )
+                        ) {
+                            Text("Início")
                         }
-                    },
-                    actions = {
-                        if (route != "settings") {
-                            TextButton(
-                                onClick = { navController.navigate("settings") },
-                                colors = ButtonDefaults.textButtonColors(
-                                    contentColor = MaterialTheme.colorScheme.onPrimary
-                                )
-                            ) {
-                                Text("Ajustes")
-                            }
+                        TextButton(
+                            onClick = { navController.navigate("settings") },
+                            colors = ButtonDefaults.textButtonColors(
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            )
+                        ) {
+                            Text("Ajustes")
                         }
                         if (state.isAuthenticated) {
                             TextButton(
@@ -426,10 +412,7 @@ private fun LoadingScreen() {
 
 @Composable
 private fun LoginScreen(loading: Boolean, onLogin: (String, String) -> Unit) {
-<<<<<<< HEAD
-=======
     // Os estados locais armazenam os campos enquanto o usuário ainda não enviou o login.
->>>>>>> 2b50568 (anotações)
     var identity by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
@@ -514,10 +497,7 @@ private fun DashboardScreen(
     settings: AppSettings,
     onRefresh: () -> Unit
 ) {
-<<<<<<< HEAD
-=======
     // Atualiza os indicadores assim que o painel entra em composição.
->>>>>>> 2b50568 (anotações)
     LaunchedEffect(Unit) { onRefresh() }
     val dashboard = state.dashboard
     val greeting = settings.displayName.ifBlank { state.user?.nome.orEmpty() }
@@ -561,18 +541,33 @@ private fun DashboardScreen(
         } else {
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    StatCard("Veículos", dashboard?.total_veiculos ?: 0, "🚘", Modifier.weight(1f))
-                    StatCard("Disponíveis", dashboard?.veiculos_disponiveis ?: 0, "✓", Modifier.weight(1f))
+                    StatCard("Veículos", (dashboard?.total_veiculos ?: 0).toString(), "🚘", Modifier.weight(1f))
+                    StatCard("Disponíveis", (dashboard?.veiculos_disponiveis ?: 0).toString(), "✓", Modifier.weight(1f))
                 }
             }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    StatCard("Vendidos", dashboard?.veiculos_vendidos ?: 0, "↗", Modifier.weight(1f))
-                    StatCard("Clientes", dashboard?.total_clientes ?: 0, "👥", Modifier.weight(1f))
+                    StatCard("Vendidos", (dashboard?.veiculos_vendidos ?: 0).toString(), "↗", Modifier.weight(1f))
+                    StatCard("Clientes", (dashboard?.total_clientes ?: 0).toString(), "👥", Modifier.weight(1f))
                 }
             }
             item {
-                StatCard("Vendas realizadas", dashboard?.total_vendas ?: 0, "R$", Modifier.fillMaxWidth())
+                StatCard(
+                    "Vendas realizadas",
+                    (dashboard?.total_vendas ?: 0).toString(),
+                    "🧾",
+                    Modifier.fillMaxWidth(),
+                    iconOnRight = true
+                )
+            }
+            item {
+                StatCard(
+                    "Ganhos totais",
+                    (dashboard?.total_ganhos ?: 0.0).asCurrencyAmount(),
+                    "R$",
+                    Modifier.fillMaxWidth(),
+                    iconBeforeValue = true
+                )
             }
         }
         item { Spacer(Modifier.height(16.dp)) }
@@ -580,7 +575,14 @@ private fun DashboardScreen(
 }
 
 @Composable
-private fun StatCard(label: String, value: Int, icon: String, modifier: Modifier = Modifier) {
+private fun StatCard(
+    label: String,
+    value: String,
+    icon: String,
+    modifier: Modifier = Modifier,
+    iconOnRight: Boolean = false,
+    iconBeforeValue: Boolean = false
+) {
     Card(
         modifier = modifier,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -590,9 +592,35 @@ private fun StatCard(label: String, value: Int, icon: String, modifier: Modifier
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text(icon, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.tertiary)
-            Text(value.toString(), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
-            Text(label, style = MaterialTheme.typography.bodyMedium)
+            if (iconBeforeValue) {
+                Text(label, style = MaterialTheme.typography.bodyMedium)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(icon, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.tertiary)
+                    Text(
+                        " $value",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            } else if (iconOnRight) {
+                Text(label, style = MaterialTheme.typography.bodyMedium)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        value,
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(icon, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.tertiary)
+                }
+            } else {
+                Text(icon, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.tertiary)
+                Text(value, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                Text(label, style = MaterialTheme.typography.bodyMedium)
+            }
         }
     }
 }
@@ -609,10 +637,7 @@ private fun ModuleScreen(
     onSave: (Long?, Record) -> Unit,
     onDelete: (Long) -> Unit
 ) {
-<<<<<<< HEAD
-=======
     // Mantém temporariamente o registro sendo criado/editado ou excluído.
->>>>>>> 2b50568 (anotações)
     val spec = resourceSpecs[resource]
     var editing by remember { mutableStateOf<Record?>(null) }
     var showForm by remember { mutableStateOf(false) }
@@ -840,10 +865,7 @@ private fun RecordEditor(
     onDismiss: () -> Unit,
     onSave: (Record) -> Unit
 ) {
-<<<<<<< HEAD
-=======
     // Vendas usam um fluxo próprio, pois envolvem cliente, vários veículos e estoque.
->>>>>>> 2b50568 (anotações)
     if (resource == "vendas") {
         SaleEditor(
             lookups = lookups,
@@ -1023,10 +1045,7 @@ private fun SaleEditor(
     onDismiss: () -> Unit,
     onSave: (Record) -> Unit
 ) {
-<<<<<<< HEAD
-=======
     // Filtra somente veículos com unidades disponíveis antes da montagem do formulário.
->>>>>>> 2b50568 (anotações)
     val clients = lookups["clientes"].orEmpty()
     val availableVehicles = lookups["veiculos"].orEmpty()
         .filter {
@@ -1212,10 +1231,7 @@ private fun ChoiceField(
     choices: List<Choice>,
     onSelect: (String) -> Unit
 ) {
-<<<<<<< HEAD
-=======
     // Campo reutilizável que apresenta uma seleção em menu suspenso.
->>>>>>> 2b50568 (anotações)
     var expanded by remember { mutableStateOf(false) }
     val selectedLabel = choices.firstOrNull { it.value == value }?.label.orEmpty()
     Column {
@@ -1239,10 +1255,7 @@ private fun BrandField(
     choices: List<Choice>,
     onValueChange: (String, String?) -> Unit
 ) {
-<<<<<<< HEAD
-=======
     // Permite escolher uma marca existente ou digitar uma nova marca para o veículo.
->>>>>>> 2b50568 (anotações)
     var expanded by remember { mutableStateOf(false) }
     val matchingChoices = choices.filter {
         value.isBlank() || it.label.contains(value.trim(), ignoreCase = true)
@@ -1439,15 +1452,18 @@ private fun Record.subtitleFor(resource: String): String = when (resource) {
 private fun Double.asCurrency(): String =
     NumberFormat.getCurrencyInstance(Locale.forLanguageTag("pt-BR")).format(this)
 
+private fun Double.asCurrencyAmount(): String =
+    NumberFormat.getNumberInstance(Locale.forLanguageTag("pt-BR")).apply {
+        minimumFractionDigits = 2
+        maximumFractionDigits = 2
+    }.format(this)
+
 @Composable
 private fun SettingsScreen(
     settings: AppSettings,
     onUpdate: (String?, Boolean?, Boolean?, String?) -> Unit
 ) {
-<<<<<<< HEAD
-=======
     // Preferências da interface são atualizadas por callbacks persistidos no DataStore.
->>>>>>> 2b50568 (anotações)
     var displayName by remember(settings.displayName) { mutableStateOf(settings.displayName) }
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp),

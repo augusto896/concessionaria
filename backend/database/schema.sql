@@ -1,17 +1,11 @@
-<<<<<<< HEAD
-=======
 -- Cria o banco e define o padrão de caracteres aceito pela aplicação.
->>>>>>> 2b50568 (anotações)
 CREATE DATABASE IF NOT EXISTS concessionaria
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
 USE concessionaria;
 
-<<<<<<< HEAD
-=======
 -- Usuários autenticam no app e podem possuir perfil administrador ou vendedor.
->>>>>>> 2b50568 (anotações)
 CREATE TABLE IF NOT EXISTS usuarios (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(120) NOT NULL,
@@ -22,10 +16,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
-<<<<<<< HEAD
-=======
 -- Clientes são responsáveis pelas vendas registradas no sistema.
->>>>>>> 2b50568 (anotações)
 CREATE TABLE IF NOT EXISTS clientes (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(120) NOT NULL,
@@ -36,20 +27,14 @@ CREATE TABLE IF NOT EXISTS clientes (
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
-<<<<<<< HEAD
-=======
 -- Marcas organizam os veículos e impedem duplicidade pelo nome.
->>>>>>> 2b50568 (anotações)
 CREATE TABLE IF NOT EXISTS marcas (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(80) NOT NULL UNIQUE,
     pais_origem VARCHAR(80) NOT NULL
 ) ENGINE=InnoDB;
 
-<<<<<<< HEAD
-=======
 -- Veículos possuem estoque unitário em quantidade e relacionamento obrigatório com marcas.
->>>>>>> 2b50568 (anotações)
 CREATE TABLE IF NOT EXISTS veiculos (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     marca_id BIGINT UNSIGNED NOT NULL,
@@ -69,10 +54,7 @@ CREATE TABLE IF NOT EXISTS veiculos (
     INDEX idx_veiculos_status (status)
 ) ENGINE=InnoDB;
 
-<<<<<<< HEAD
-=======
 -- Cada venda pode representar uma ou mais unidades de um mesmo veículo.
->>>>>>> 2b50568 (anotações)
 CREATE TABLE IF NOT EXISTS vendas (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     cliente_id BIGINT UNSIGNED NOT NULL,
@@ -94,10 +76,7 @@ CREATE TABLE IF NOT EXISTS vendas (
     INDEX idx_vendas_data (data_venda)
 ) ENGINE=InnoDB;
 
-<<<<<<< HEAD
-=======
 -- Sessões armazenam apenas o hash do token aleatório, nunca o token puro.
->>>>>>> 2b50568 (anotações)
 CREATE TABLE IF NOT EXISTS api_sessoes (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     usuario_id BIGINT UNSIGNED NOT NULL,

@@ -1,10 +1,7 @@
 <?php
 declare(strict_types=1);
 
-<<<<<<< HEAD
-=======
 // Este script deve ser executado somente pelo terminal e cria o primeiro administrador.
->>>>>>> 2b50568 (anotações)
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

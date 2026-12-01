@@ -22,10 +22,7 @@ class ConcessionariaRepository(
     private val api: ConcessionariaApi,
     private val preferences: UserPreferences
 ) {
-<<<<<<< HEAD
-=======
     // Centraliza as chamadas HTTP e converte erros técnicos em mensagens para a interface.
->>>>>>> 2b50568 (anotações)
     suspend fun login(identity: String, password: String): Session =
         request { api.login(mapOf("usuario" to identity, "senha" to password)).data }
 
@@ -33,7 +30,16 @@ class ConcessionariaRepository(
         request { api.logout() }
     }
 
-    suspend fun dashboard(): Dashboard = request { api.dashboard().data }
+    suspend fun dashboard(): Dashboard {
+        val dashboard = request { api.dashboard().data }
+        if (dashboard.total_ganhos != null) return dashboard
+
+        // Compatibilidade com APIs antigas que ainda não retornam o total no dashboard.
+        val totalGains = request {
+            api.list("vendas").data.sumOf { it.valor_venda ?: 0.0 }
+        }
+        return dashboard.copy(total_ganhos = totalGains)
+    }
 
     suspend fun list(resource: String): List<Record> = request { api.list(resource).data }
 

@@ -2,10 +2,7 @@ package com.example.concessionaria.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-<<<<<<< HEAD
-=======
 // Paletas usadas em temas claro e escuro.
->>>>>>> 2b50568 (anotações)
 val Purple80 = Color(0xFFC5D5E6)
 val PurpleGrey80 = Color(0xFFB8C8D6)
 val Pink80 = Color(0xFFFFC58F)

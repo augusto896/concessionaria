@@ -12,10 +12,7 @@ import org.junit.Assert.*
 class ExampleUnitTest {
     @Test
     fun addition_isCorrect() {
-<<<<<<< HEAD
-=======
         // Verificação básica do ambiente de testes locais.
->>>>>>> 2b50568 (anotações)
         assertEquals(4, 2 + 2)
     }
 
